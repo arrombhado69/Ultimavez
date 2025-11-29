@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecionando...</title>
+    <script>
+      // Redireciona 404s para index.html mantendo a rota
+      sessionStorage.redirect = location.href;
+      // Mude 'seu-repositorio' para o nome do seu repositório se estiver em um subdirectório
+      const repoName = location.pathname.split('/')[1];
+      if (repoName && repoName !== 'index.html') {
+        location.href = '/' + repoName + '/';
+      } else {
+        location.href = '/';
+      }
+    </script>
+  </head>
+  <body>
+    Redirecionando...
+  </body>
+</html>
